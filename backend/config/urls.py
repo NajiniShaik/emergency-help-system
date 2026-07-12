@@ -26,10 +26,12 @@ urlpatterns = [
 
 
 from django.contrib import admin
-from django.urls import path, re_path
+from django.urls import path, re_path,include
 from rest_framework import permissions
 from drf_yasg.views import get_schema_view
 from drf_yasg import openapi
+from rest_framework_simplejwt.views import TokenRefreshView
+
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -43,6 +45,10 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path('api/users/', include('users.urls')),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path("api/sos/", include("sos.urls")),
+    path("api/society/", include("society.urls")),
 
     re_path(
         r"^swagger/$",
